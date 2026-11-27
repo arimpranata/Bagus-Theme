@@ -1,0 +1,45 @@
+/**
+ * Bagus theme entry (ES module, no build step, no dependencies).
+ */
+
+import { initReveal, initMagnetic } from './lib/motion.js';
+import { initCarousels } from './lib/carousel.js';
+import { initDrawer, initSheets } from './lib/overlays.js';
+import { initLightbox } from './lib/lightbox.js';
+import {
+	initScrollState,
+	initMenus,
+	initSlideshows,
+	initScrollSpy,
+	initReadMore,
+	initBookingForms,
+	initLeadForms,
+	initWelcome,
+} from './lib/ui.js';
+
+const run = (fn) => {
+	try {
+		fn();
+	} catch (err) {
+		console.error('[bagus]', err); // one failing feature never blocks the rest
+	}
+};
+
+[
+	initReveal,
+	initScrollState,
+	initMenus,
+	initDrawer,
+	initSheets,
+	initCarousels,
+	initLightbox,
+	initSlideshows,
+	initScrollSpy,
+	initReadMore,
+	initBookingForms,
+	initLeadForms,
+	initMagnetic,
+	initWelcome,
+].forEach(run);
+
+window.bagusReady = true;
