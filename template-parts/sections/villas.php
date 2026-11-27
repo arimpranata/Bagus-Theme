@@ -15,6 +15,7 @@ $d = $args['data'];
 	<span class="botanical botanical--left" aria-hidden="true"></span>
 	<div class="wrap">
 		<?php bagus_heading( '', $d['title'], 'h2', 'villas-title', 'center' ); ?>
+		<p class="swipe-hint" aria-hidden="true"><span><?php echo esc_html( sprintf( /* translators: %d: number of villa types */ _n( 'Swipe to explore %d villa', 'Swipe to explore all %d villas', count( $d['items'] ), 'bagus' ), count( $d['items'] ) ) ); ?></span><?php echo bagus_icon( 'arrow-right' ); // phpcs:ignore ?></p>
 		<?php
 		$slides = array();
 		foreach ( $d['items'] as $i => $v ) {
@@ -51,7 +52,7 @@ $d = $args['data'];
 			<?php
 			$slides[] = ob_get_clean();
 		}
-		bagus_carousel( $d['title'], $slides, array( 'variant' => 'villas' ) );
+		bagus_carousel( $d['title'], $slides, array( 'variant' => 'villas', 'progress' => true ) );
 		?>
 	</div>
 </section>

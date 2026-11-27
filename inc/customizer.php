@@ -100,6 +100,9 @@ add_action(
 			$wp->add_control( $id, array( 'label' => $label, 'section' => 'bagus_hero', 'type' => 'text', 'description' => __( 'Leave empty to use the preset.', 'bagus' ) ) );
 		}
 
+		$wp->add_setting( 'bagus_hero_video', array( 'default' => '', 'sanitize_callback' => 'esc_url_raw' ) );
+		$wp->add_control( 'bagus_hero_video', array( 'label' => __( 'Hero background video (YouTube link or .mp4 URL)', 'bagus' ), 'description' => __( 'Plays muted and looped behind the hero; the hero image is shown first and on slow connections. An uploaded MP4 loads faster than YouTube.', 'bagus' ), 'section' => 'bagus_hero', 'type' => 'url' ) );
+
 		/* ---------- Contact & booking ---------- */
 		$wp->add_section( 'bagus_contact', array( 'title' => __( 'Contact & booking', 'bagus' ), 'panel' => 'bagus', 'description' => __( 'Leave empty to use the preset values.', 'bagus' ) ) );
 		$fields = array(

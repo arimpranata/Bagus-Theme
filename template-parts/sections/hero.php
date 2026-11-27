@@ -10,6 +10,14 @@
 $d     = $args['data'];
 $image = $d['image_id'] ?? ( $d['image'] ?? '' );
 $tiles = bagus_section_enabled( 'quicklinks' ) ? bagus_data( 'quicklinks' ) : array();
+$video = '';
+if ( ! empty( $d['video'] ) ) {
+	if ( preg_match( '~(?:youtube\.com/(?:watch\?v=|embed/|shorts/)|youtu\.be/)([\w-]{11})~', $d['video'], $m ) ) {
+		$video = 'youtube:' . $m[1];
+	} elseif ( preg_match( '~\.(mp4|webm)(\?.*)?$~i', $d['video'] ) ) {
+		$video = 'file:' . esc_url_raw( $d['video'] );
+	}
+}
 ?>
 <section class="hero<?php echo $tiles ? ' hero--tiles' : ''; ?>" aria-labelledby="hero-title" data-hero>
 	<div class="hero__media" data-parallax="0.12">
@@ -29,6 +37,9 @@ $tiles = bagus_section_enabled( 'quicklinks' ) ? bagus_data( 'quicklinks' ) : ar
 		);
 		?>
 	</div>
+	<?php if ( $video ) : ?>
+		<div class="hero__video" data-hero-video="<?php echo esc_attr( $video ); ?>" aria-hidden="true"></div>
+	<?php endif; ?>
 	<div class="hero__veil" aria-hidden="true"></div>
 
 	<div class="hero__inner wrap">
@@ -67,15 +78,5 @@ $tiles = bagus_section_enabled( 'quicklinks' ) ? bagus_data( 'quicklinks' ) : ar
 		<?php endif; ?>
 	</div>
 
-	<?php if ( ! empty( $d['motto'] ) ) : ?>
-		<div class="marquee" aria-hidden="true">
-			<div class="marquee__track">
-				<?php for ( $i = 0; $i < 6; $i++ ) : ?>
-					<span><?php echo esc_html( $d['motto'] ); ?></span><span class="marquee__dot">✦</span>
-				<?php endfor; ?>
-			</div>
-		</div>
-		<p class="sr-only"><?php echo esc_html( $d['motto'] ); ?></p>
-	<?php endif; ?>
 </section>
 <div id="after-hero"></div>

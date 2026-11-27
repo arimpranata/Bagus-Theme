@@ -16,6 +16,7 @@ import {
 	initLeadForms,
 	initWelcome,
 	initContentGalleries,
+	initHeroVideo,
 } from './lib/ui.js';
 
 const run = (fn) => {
@@ -42,6 +43,7 @@ const run = (fn) => {
 	initLeadForms,
 	initMagnetic,
 	initWelcome,
+	initHeroVideo,
 ].forEach(run);
 
 window.bagusReady = true;

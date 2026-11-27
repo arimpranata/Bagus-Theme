@@ -133,6 +133,7 @@ return array(
 		'subtitle' => 'HEALTH & WELLBEING RETREAT',
 		'location' => 'Gianyar, Bali, 80561',
 		'motto'    => 'Escape. Breathe. Heal.',
+		'video'    => 'https://www.youtube.com/watch?v=tVb77gz6Gpg',
 		'image'    => $u . '2024/08/1-10.jpg',
 		'image_w'  => 1496,
 		'image_h'  => 1125,

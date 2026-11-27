@@ -75,6 +75,7 @@ function bagus_data( $key = null ) {
 			'hero.subtitle'        => 'bagus_hero_subtitle',
 			'hero.location'        => 'bagus_hero_location',
 			'hero.motto'           => 'bagus_hero_motto',
+			'hero.video'           => 'bagus_hero_video',
 		);
 		foreach ( $map as $path => $mod ) {
 			$val = get_theme_mod( $mod, '' );

@@ -262,3 +262,49 @@ export function initContentGalleries() {
 		});
 	});
 }
+
+/* ---------- Hero background video (YouTube or MP4), loaded after the page ---------- */
+export function initHeroVideo() {
+	const box = document.querySelector('[data-hero-video]:not([data-bound])');
+	if (!box) return;
+	box.dataset.bound = '1';
+	const saveData = navigator.connection && navigator.connection.saveData;
+	if (reducedMotion() || saveData) return; // the hero image stays
+	const [type, ...rest] = box.dataset.heroVideo.split(':');
+	const src = rest.join(':');
+	const start = () => {
+		let el;
+		if (type === 'youtube') {
+			el = document.createElement('iframe');
+			el.src = `https://www.youtube-nocookie.com/embed/${src}?autoplay=1&mute=1&loop=1&playlist=${src}&controls=0&playsinline=1&rel=0&modestbranding=1&iv_load_policy=3&disablekb=1&enablejsapi=1&origin=${encodeURIComponent(location.origin)}`;
+			el.allow = 'autoplay; encrypted-media; picture-in-picture';
+			el.title = 'Background video';
+			el.tabIndex = -1;
+			// Only reveal the video once YouTube reports it is actually playing;
+			// an error (embedding disabled, region block…) removes it and the photo stays.
+			const onMessage = (e) => {
+				if (e.source !== el.contentWindow || typeof e.data !== 'string') return;
+				let msg;
+				try { msg = JSON.parse(e.data); } catch { return; }
+				const state = msg.event === 'onStateChange' ? msg.info : msg.info && msg.info.playerState;
+				if (state === 1) box.classList.add('is-playing');
+				if (msg.event === 'onError') { el.remove(); removeEventListener('message', onMessage); }
+			};
+			addEventListener('message', onMessage);
+			el.addEventListener('load', () => {
+				const ping = () => el.contentWindow && el.contentWindow.postMessage(JSON.stringify({ event: 'listening', id: 'bagus-hero', channel: 'widget' }), '*');
+				ping();
+				let n = 0;
+				const t = setInterval(() => { if (box.classList.contains('is-playing') || ++n > 10) clearInterval(t); else ping(); }, 800);
+			});
+		} else {
+			el = document.createElement('video');
+			Object.assign(el, { src, muted: true, loop: true, playsInline: true, autoplay: true, preload: 'auto' });
+			el.setAttribute('muted', '');
+			el.addEventListener('playing', () => box.classList.add('is-playing'), { once: true });
+		}
+		box.append(el);
+	};
+	const go = () => ('requestIdleCallback' in window ? requestIdleCallback(start, { timeout: 2500 }) : setTimeout(start, 1200));
+	document.readyState === 'complete' ? go() : addEventListener('load', go, { once: true });
+}

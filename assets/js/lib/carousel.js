@@ -100,6 +100,8 @@ export function initCarousel(root) {
 		if (atEnd && document.activeElement === next) prev?.focus();
 		if (prev) prev.disabled = atStart;
 		if (next) next.disabled = atEnd;
+		root.classList.toggle('at-start', atStart);
+		root.classList.toggle('at-end', atEnd);
 	}
 
 	function onSettle() {
@@ -123,6 +125,17 @@ export function initCarousel(root) {
 		userMoved = true;
 		go((pending ?? nearest()) + 1);
 	});
+
+	const progress = root.querySelector('.carousel__progress');
+	const setProgress = () => {
+		if (!progress) return;
+		const max = maxScroll();
+		const view = track.clientWidth / track.scrollWidth;
+		root.style.setProperty('--progress-size', view.toFixed(3));
+		root.style.setProperty('--progress', max > 0 ? (track.scrollLeft / max).toFixed(3) : '0');
+	};
+	track.addEventListener('scroll', () => requestAnimationFrame(setProgress), { passive: true });
+	setProgress();
 
 	let raf = 0;
 	track.addEventListener(
@@ -156,6 +169,7 @@ export function initCarousel(root) {
 	const ro = new ResizeObserver(() => {
 		root.classList.toggle('is-static', maxScroll() < 4);
 		updateButtons();
+		setProgress();
 	});
 	ro.observe(track);
 
