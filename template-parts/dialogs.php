@@ -47,7 +47,7 @@ $down     = bagus_data( 'downloads' );
 <?php endif; ?>
 
 <?php if ( bagus_section_enabled( 'welcome' ) && ( is_front_page() || apply_filters( 'bagus_welcome_everywhere', false ) ) ) : ?>
-<dialog class="sheet sheet--welcome" id="welcome" aria-labelledby="welcome-title" data-welcome>
+<dialog class="sheet sheet--welcome" id="welcome" aria-labelledby="welcome-title" data-welcome data-trigger="<?php echo esc_attr( get_theme_mod( 'bagus_welcome_trigger', 'scroll' ) ); ?>">
 	<div class="sheet__scroller">
 		<div class="sheet__spacer" aria-hidden="true"></div>
 		<div class="sheet__panel">

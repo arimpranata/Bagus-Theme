@@ -236,6 +236,10 @@ export function initWelcome() {
 		const depth = scrollY / (document.documentElement.scrollHeight - innerHeight);
 		if (depth > 0.3) show();
 	};
+	if (dialog.dataset.trigger === 'delay') {
+		setTimeout(show, 2500);
+		return;
+	}
 	addEventListener('scroll', onScroll, { passive: true });
 	if (matchMedia('(hover: hover)').matches) {
 		document.addEventListener('mouseout', (e) => {

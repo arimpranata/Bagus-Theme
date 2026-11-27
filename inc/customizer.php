@@ -86,6 +86,20 @@ add_action(
 			$wp->add_control( 'bagus_show_' . $key, array( 'label' => sprintf( __( 'Show: %s', 'bagus' ), $label ), 'section' => 'bagus_home', 'type' => 'checkbox' ) );
 		}
 
+		$wp->add_setting( 'bagus_welcome_trigger', array( 'default' => 'scroll', 'sanitize_callback' => 'sanitize_key' ) );
+		$wp->add_control(
+			'bagus_welcome_trigger',
+			array(
+				'label'   => __( 'Welcome / promo popup appears', 'bagus' ),
+				'section' => 'bagus_home',
+				'type'    => 'radio',
+				'choices' => array(
+					'scroll' => __( 'After the visitor scrolls 30% (recommended for SEO)', 'bagus' ),
+					'delay'  => __( 'A few seconds after the page opens', 'bagus' ),
+				),
+			)
+		);
+
 		/* ---------- Hero ---------- */
 		$wp->add_section( 'bagus_hero', array( 'title' => __( 'Hero', 'bagus' ), 'panel' => 'bagus' ) );
 		$wp->add_setting( 'bagus_hero_image', array( 'default' => 0, 'sanitize_callback' => 'absint' ) );

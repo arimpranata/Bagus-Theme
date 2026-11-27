@@ -82,6 +82,7 @@ add_action(
 		}
 		register_block_style( 'core/gallery', array( 'name' => 'swipe', 'label' => __( 'Swipe carousel', 'bagus' ) ) );
 		register_block_style( 'core/gallery', array( 'name' => 'hero', 'label' => __( 'Page hero slideshow', 'bagus' ) ) );
+		register_block_style( 'core/gallery', array( 'name' => 'grid', 'label' => __( 'Photo grid', 'bagus' ) ) );
 		register_block_style( 'core/group', array( 'name' => 'facilities', 'label' => __( 'Facilities grid', 'bagus' ) ) );
 		register_block_style( 'core/heading', array( 'name' => 'divider', 'label' => __( 'Centered with divider', 'bagus' ) ) );
 		register_block_style( 'core/columns', array( 'name' => 'swipe', 'label' => __( 'Swipe on mobile', 'bagus' ) ) );

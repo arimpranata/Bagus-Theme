@@ -949,3 +949,11 @@ body:has(.site-header[data-hidden]) .chip-rail { top: 0; }
 	.logo-row li:hover img, .social-row__link:hover .icon { transform: scale(1.12); }
 }
 .logo-row li:focus-within, .social-row__link:focus-visible { outline: 2px solid var(--c-accent); outline-offset: 3px; }
+
+/* Round 6: wider container, photo-grid galleries */
+:root { --max: 1600px; --gutter: clamp(16px, 3vw, 40px); }
+.wp-block-gallery.is-style-grid { display: grid !important; grid-template-columns: repeat(2, 1fr); gap: 8px; margin: 1.2em 0 2.6em; }
+@media (min-width: 640px) { .wp-block-gallery.is-style-grid { grid-template-columns: repeat(3, 1fr); gap: 10px; } }
+@media (min-width: 1024px) { .wp-block-gallery.is-style-grid { grid-template-columns: repeat(5, 1fr); } .wp-block-gallery.is-style-grid > :nth-child(7n + 1) { grid-column: span 2; grid-row: span 2; } }
+.wp-block-gallery.is-style-grid .wp-block-image { margin: 0 !important; width: auto !important; }
+.wp-block-gallery.is-style-grid img { width: 100%; height: 100%; aspect-ratio: 1; object-fit: cover; }
