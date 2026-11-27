@@ -15,6 +15,7 @@ import {
 	initBookingForms,
 	initLeadForms,
 	initWelcome,
+	initContentGalleries,
 } from './lib/ui.js';
 
 const run = (fn) => {
@@ -31,6 +32,7 @@ const run = (fn) => {
 	initMenus,
 	initDrawer,
 	initSheets,
+	initContentGalleries,
 	initCarousels,
 	initLightbox,
 	initSlideshows,

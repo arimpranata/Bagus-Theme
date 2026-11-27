@@ -145,12 +145,12 @@ return array(
 	),
 
 	'quicklinks' => array(
-		array( 'label' => 'Activity', 'icon' => 'activity', 'url' => 'https://bagusjati.com/activities/' ),
-		array( 'label' => 'Packages', 'icon' => 'package', 'url' => 'https://bagusjati.com/packages/' ),
-		array( 'label' => 'Dining', 'icon' => 'dining', 'url' => 'https://bagusjati.com/dining-bagusjati/' ),
-		array( 'label' => 'Offers', 'icon' => 'offer', 'url' => 'https://bagusjati.com/special-offers/' ),
+		array( 'label' => 'Activity', 'icon' => 'walker', 'url' => 'https://bagusjati.com/activities/' ),
+		array( 'label' => 'Packages', 'icon' => 'book-open', 'url' => 'https://bagusjati.com/packages/' ),
+		array( 'label' => 'Dining', 'icon' => 'cloche', 'url' => 'https://bagusjati.com/dining-bagusjati/' ),
+		array( 'label' => 'Offers', 'icon' => 'star-line', 'url' => 'https://bagusjati.com/special-offers/' ),
 		array( 'label' => 'Spa Wellness', 'icon' => 'spa', 'url' => 'https://bagusjati.com/spa-wellness/' ),
-		array( 'label' => 'Yoga Meditation', 'icon' => 'yoga', 'url' => 'https://bagusjati.com/yoga/' ),
+		array( 'label' => 'Yoga Meditation', 'icon' => 'sun', 'url' => 'https://bagusjati.com/yoga/' ),
 	),
 
 	'booking' => array(

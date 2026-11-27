@@ -75,7 +75,8 @@ export function initReveal(root = document) {
 /** Magnetic hover for buttons on precise pointers. Uses `translate` so it never fights `transform`. */
 export function initMagnetic(root = document) {
 	if (reducedMotion() || !matchMedia('(hover: hover) and (pointer: fine)').matches) return;
-	root.querySelectorAll('[data-magnetic]').forEach((el) => {
+	root.querySelectorAll('[data-magnetic]:not([data-bound])').forEach((el) => {
+		el.dataset.bound = '1';
 		let frame = 0;
 		el.addEventListener('pointermove', (e) => {
 			cancelAnimationFrame(frame);

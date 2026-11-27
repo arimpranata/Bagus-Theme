@@ -74,7 +74,8 @@ export function initMenus() {
 
 /* ---------- Ken Burns slideshows ---------- */
 export function initSlideshows() {
-	document.querySelectorAll('[data-slideshow]').forEach((show) => {
+	document.querySelectorAll('[data-slideshow]:not([data-bound])').forEach((show) => {
+		show.dataset.bound = '1';
 		const imgs = [...show.querySelectorAll('.kenburns__img')];
 		const toggle = show.parentElement.querySelector('[data-slideshow-toggle]');
 		if (imgs.length < 2 || reducedMotion()) {
@@ -116,7 +117,8 @@ export function initSlideshows() {
 
 /* ---------- Scroll-spy chip rail (villas) ---------- */
 export function initScrollSpy() {
-	document.querySelectorAll('[data-scrollspy]').forEach((rail) => {
+	document.querySelectorAll('[data-scrollspy]:not([data-bound])').forEach((rail) => {
+		rail.dataset.bound = '1';
 		const links = [...rail.querySelectorAll('a[href^="#"]')];
 		const map = new Map(links.map((a) => [document.getElementById(a.hash.slice(1)), a]).filter(([t]) => t));
 		const io = new IntersectionObserver((entries) => {
@@ -138,7 +140,8 @@ export function initScrollSpy() {
 /* ---------- Read more (long copy on phones) ---------- */
 export function initReadMore() {
 	const mq = matchMedia('(max-width: 767px)');
-	document.querySelectorAll('[data-readmore]').forEach((box, n) => {
+	document.querySelectorAll('[data-readmore]:not([data-bound])').forEach((box, n) => {
+		box.dataset.bound = '1';
 		if (!mq.matches || box.scrollHeight < 420) return;
 		box.id ||= `readmore-${n}`;
 		box.classList.add('is-collapsible', 'is-collapsed');
@@ -167,7 +170,8 @@ export function initBookingForms() {
 		d.setDate(d.getDate() + 1);
 		return d.toISOString().slice(0, 10);
 	};
-	document.querySelectorAll('[data-booking-form]').forEach((form) => {
+	document.querySelectorAll('[data-booking-form]:not([data-bound])').forEach((form) => {
+		form.dataset.bound = '1';
 		const cin = form.querySelector('[name="checkin"]');
 		const cout = form.querySelector('[name="checkout"]');
 		cin?.addEventListener('change', () => {
@@ -181,7 +185,8 @@ export function initBookingForms() {
 
 /* ---------- Lead forms (fetch enhancement) ---------- */
 export function initLeadForms() {
-	document.querySelectorAll('[data-lead-form]').forEach((form) => {
+	document.querySelectorAll('[data-lead-form]:not([data-bound])').forEach((form) => {
+		form.dataset.bound = '1';
 		form.addEventListener('submit', async (e) => {
 			if (!form.dataset.ajax || !window.fetch) return;
 			e.preventDefault();
@@ -192,7 +197,7 @@ export function initLeadForms() {
 				const data = await res.json();
 				msg.textContent = data.message || '';
 				if (data.ok) {
-					form.querySelector('[type="email"]').value = '';
+					form.reset();
 					const list = form.querySelector('.lead-form__files');
 					if (list) list.hidden = false;
 				}
@@ -237,4 +242,23 @@ export function initWelcome() {
 			if (!e.relatedTarget && e.clientY < 8) show();
 		});
 	}
+}
+
+/* ---------- Block-editor galleries: swipe + lightbox ---------- */
+export function initContentGalleries() {
+	document.querySelectorAll('.entry-content .wp-block-gallery:not([data-lightbox])').forEach((gallery) => {
+		gallery.setAttribute('data-lightbox', '');
+		gallery.querySelectorAll('img').forEach((img) => {
+			if (img.closest('a')) {
+				img.closest('a').setAttribute('data-lightbox-item', '');
+				return;
+			}
+			const a = document.createElement('a');
+			a.href = img.currentSrc || img.src;
+			a.setAttribute('data-lightbox-item', '');
+			a.setAttribute('aria-label', img.alt || 'View larger image');
+			img.replaceWith(a);
+			a.append(img);
+		});
+	});
 }

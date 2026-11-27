@@ -9,6 +9,7 @@
 $d = $args['data'];
 ?>
 <section class="resort section" id="the-resort" aria-labelledby="resort-title">
+	<span class="botanical botanical--right" aria-hidden="true"></span>
 	<div class="wrap resort__grid">
 		<div class="resort__media" data-reveal="mask">
 			<?php
@@ -40,7 +41,7 @@ $d = $args['data'];
 			<?php if ( ! empty( $d['downloads'] ) ) : ?>
 				<div class="btn-row" data-reveal="up">
 					<?php foreach ( $d['downloads'] as $label ) : ?>
-						<button type="button" class="btn btn--ghost" data-open="downloads" data-magnetic><?php echo bagus_icon( 'download' ); // phpcs:ignore ?><span><?php echo esc_html( $label ); ?></span></button>
+						<button type="button" class="btn btn--primary" data-open="downloads" data-magnetic><?php echo bagus_icon( 'download' ); // phpcs:ignore ?><span><?php echo esc_html( $label ); ?></span></button>
 					<?php endforeach; ?>
 				</div>
 			<?php endif; ?>
@@ -49,12 +50,14 @@ $d = $args['data'];
 
 	<?php if ( ! empty( $d['sustain'] ) ) : ?>
 		<div class="wrap">
-			<aside class="sustain" aria-labelledby="sustain-title" data-reveal="up">
-				<span class="sustain__icon"><?php echo bagus_icon( 'leaf' ); // phpcs:ignore ?></span>
-				<div>
+			<aside class="sustain" aria-labelledby="sustain-title">
+				<div class="sustain__head" data-reveal="left">
+					<span class="sustain__icon"><?php echo bagus_icon( 'leaf' ); // phpcs:ignore ?></span>
 					<h3 class="sustain__title" id="sustain-title"><?php echo esc_html( $d['sustain']['title'] ); ?></h3>
+				</div>
+				<div class="sustain__body" data-reveal="up">
 					<p><?php echo esc_html( $d['sustain']['text'] ); ?></p>
-					<?php echo bagus_button( $d['sustain']['link']['label'], $d['sustain']['link']['url'], 'link' ); // phpcs:ignore ?>
+					<?php echo bagus_button( $d['sustain']['link']['label'], $d['sustain']['link']['url'], 'primary' ); // phpcs:ignore ?>
 				</div>
 			</aside>
 		</div>

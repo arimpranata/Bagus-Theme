@@ -9,12 +9,13 @@ get_header();
 
 while ( have_posts() ) :
 	the_post();
-	get_template_part( 'template-parts/page-hero', null, array( 'subtitle' => has_excerpt() ? get_the_excerpt() : '' ) );
+	$split = bagus_split_hero();
+	get_template_part( 'template-parts/page-hero', null, array( 'subtitle' => has_excerpt() ? get_the_excerpt() : '', 'images' => $split['images'] ) );
 	?>
-	<article id="post-<?php the_ID(); ?>" <?php post_class( 'page-flow' ); ?>>
-		<div class="wrap wrap--content prose entry-content">
+	<article id="post-<?php the_ID(); ?>" <?php post_class( 'page-flow page-body' ); ?>>
+		<div class="wrap prose entry-content">
 			<?php
-			the_content();
+			echo apply_filters( 'the_content', $split['content'] ); // phpcs:ignore
 			wp_link_pages( array( 'before' => '<nav class="page-links">', 'after' => '</nav>' ) );
 			?>
 		</div>

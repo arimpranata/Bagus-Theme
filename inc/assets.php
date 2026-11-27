@@ -17,7 +17,7 @@ function bagus_fonts() {
 		'bagus_fonts',
 		array(
 			'cormorant'  => array( '"Cormorant Garamond", Georgia, serif', 'Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400' ),
-			'cinzel'     => array( 'Cinzel, Georgia, serif', 'Cinzel:wght@400;500;600' ),
+			'cinzel'     => array( 'Cinzel, "Times New Roman", serif', 'Cinzel:wght@400;500;600;700' ),
 			'fraunces'   => array( 'Fraunces, Georgia, serif', 'Fraunces:opsz,wght@9..144,300..600' ),
 			'playfair'   => array( '"Playfair Display", Georgia, serif', 'Playfair+Display:ital,wght@0,400..700;1,400' ),
 			'dm-serif'   => array( '"DM Serif Display", Georgia, serif', 'DM+Serif+Display:ital@0;1' ),
@@ -37,11 +37,12 @@ function bagus_fonts() {
  */
 function bagus_colors() {
 	$defaults = array(
-		'primary' => '#4f5a28', // Deep jungle olive.
-		'accent'  => '#c99a5b', // Temple gold.
-		'ink'     => '#1f1d1a', // Text.
-		'surface' => '#f6f2ea', // Rice-paper background.
-		'dark'    => '#1b1f14', // Footer / dark sections.
+		'primary'   => '#5e6c37', // Jungle green (buttons, icon tiles, headings).
+		'secondary' => '#7a5a3a', // Teak brown (header, kickers).
+		'accent'    => '#c4a168', // Temple gold (dividers, highlights).
+		'ink'       => '#2b2824', // Text.
+		'surface'   => '#f8f5ef', // Rice-paper background.
+		'dark'      => '#2a2b28', // Charcoal (footer, dark bands).
 	);
 	$out = array();
 	foreach ( $defaults as $k => $v ) {
@@ -55,7 +56,7 @@ function bagus_colors() {
 function bagus_fonts_url() {
 	$fonts    = bagus_fonts();
 	$families = array();
-	foreach ( array( get_theme_mod( 'bagus_font_heading', 'cormorant' ), get_theme_mod( 'bagus_font_body', 'jost' ) ) as $key ) {
+	foreach ( array( get_theme_mod( 'bagus_font_heading', 'cinzel' ), get_theme_mod( 'bagus_font_body', 'jost' ) ) as $key ) {
 		if ( isset( $fonts[ $key ] ) && $fonts[ $key ][1] ) {
 			$families[] = 'family=' . $fonts[ $key ][1];
 		}
@@ -70,12 +71,12 @@ function bagus_fonts_url() {
 function bagus_tokens_css() {
 	$c     = bagus_colors();
 	$fonts = bagus_fonts();
-	$h     = $fonts[ get_theme_mod( 'bagus_font_heading', 'cormorant' ) ][0] ?? $fonts['cormorant'][0];
+	$h     = $fonts[ get_theme_mod( 'bagus_font_heading', 'cinzel' ) ][0] ?? $fonts['cinzel'][0];
 	$b     = $fonts[ get_theme_mod( 'bagus_font_body', 'jost' ) ][0] ?? $fonts['jost'][0];
-	$r     = absint( get_theme_mod( 'bagus_radius', 18 ) );
+	$r     = absint( get_theme_mod( 'bagus_radius', 6 ) );
 
 	return sprintf(
-		':root{--c-primary:%1$s;--c-accent:%2$s;--c-ink:%3$s;--c-surface:%4$s;--c-dark:%5$s;--f-head:%6$s;--f-body:%7$s;--radius:%8$dpx;' .
+		':root{--c-primary:%1$s;--c-accent:%2$s;--c-ink:%3$s;--c-surface:%4$s;--c-dark:%5$s;--f-head:%6$s;--f-body:%7$s;--radius:%8$dpx;--c-secondary:%9$s;' .
 		'--wp--preset--color--primary:var(--c-primary);--wp--preset--color--accent:var(--c-accent);--wp--preset--color--ink:var(--c-ink);--wp--preset--color--surface:var(--c-surface);--wp--preset--color--dark:var(--c-dark)}',
 		$c['primary'],
 		$c['accent'],
@@ -84,7 +85,8 @@ function bagus_tokens_css() {
 		$c['dark'],
 		$h,
 		$b,
-		$r
+		$r,
+		$c['secondary']
 	);
 }
 

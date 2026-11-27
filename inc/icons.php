@@ -48,6 +48,22 @@ function bagus_icon( $name, $class = '' ) {
 			'expand'    => '<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>',
 			'pause'     => '<path d="M9 5v14M15 5v14"/>',
 			'play'      => '<path d="M7 5l12 7-12 7z"/>',
+			'wifi'      => '<path d="M2.5 9a14 14 0 0 1 19 0M5.5 12.2a9.5 9.5 0 0 1 13 0M8.6 15.4a5 5 0 0 1 6.8 0"/><circle cx="12" cy="18.6" r="1.1" fill="currentColor"/>',
+			'net'       => '<path d="M4 20V9.5C4 6 7.6 3.5 12 3.5S20 6 20 9.5V20"/><path d="M4 12h16M4 16h16M9 4.2V20M15 4.2V20"/>',
+			'ruler'     => '<path d="M4 4h6M4 4v6M20 20h-6M20 20v-6M4 4l6.5 6.5M20 20l-6.5-6.5M14 4h6v6M10 20H4v-6"/>',
+			'sofa'      => '<path d="M5 11V8a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v3"/><path d="M3 12.5a1.5 1.5 0 0 1 3 0V14h12v-1.5a1.5 1.5 0 0 1 3 0V18H3z"/><path d="M5 18v2M19 18v2"/>',
+			'pool'      => '<path d="M3 17c1.5 0 1.5 1 3 1s1.5-1 3-1 1.5 1 3 1 1.5-1 3-1 1.5 1 3 1 1.5-1 3-1M3 20.5c1.5 0 1.5 1 3 1s1.5-1 3-1 1.5 1 3 1 1.5-1 3-1 1.5 1 3 1 1.5-1 3-1"/><path d="M8 14V5.5a2 2 0 0 1 4 0M16 14V5.5a2 2 0 0 0-4 0M8 8.5h8M8 11.5h8"/>',
+			'view'      => '<path d="M2.5 19l6-9 4 6 3-4 6 7z"/><circle cx="17" cy="6.5" r="2"/>',
+			'terrace'   => '<path d="M3 9h18M5 9l1.5-4h11L19 9M12 9v11M7 20h10M6 14h12"/>',
+			'nosmoke'   => '<circle cx="12" cy="12" r="8.5"/><path d="M6 6l12 12M7 13.5h6M15.5 13.5H17"/>',
+			'shower'    => '<path d="M5 20V7a3 3 0 0 1 6 0v1M8 8h6M9 11v1M12 11v1M15 11v1M10 14v1M13 14v1M16 14v1"/>',
+			'bath'      => '<path d="M3 12h18v2a5 5 0 0 1-5 5H8a5 5 0 0 1-5-5zM6 12V6a2 2 0 0 1 4 0M7 19l-1 2M17 19l1 2"/>',
+			'book-open' => '<path d="M12 6.5C10 5 7 4.5 3.5 5v13c3.5-.5 6.5 0 8.5 1.5 2-1.5 5-2 8.5-1.5V5C17 4.5 14 5 12 6.5zM12 6.5v13"/>',
+			'cloche'    => '<path d="M3 18h18M4.5 18a7.5 7.5 0 0 1 15 0M12 8V6.5M10.5 6.5h3"/>',
+			'sun'       => '<circle cx="12" cy="12" r="3.8"/><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8"/>',
+			'star-line' => '<path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z"/>',
+			'walker'    => '<circle cx="13" cy="4.5" r="1.8"/><path d="M10 21l2.2-5.5L15 18v3M8.5 12.5L10 8.8l3.5-.8 2.5 3.5 2.5 1M12.2 15.5L11 9"/>',
+			'clock'     => '<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>',
 			'facebook'  => '<path d="M14 21v-7.5h2.6l.4-3H14V8.7c0-.9.3-1.5 1.5-1.5H17V4.5c-.3 0-1.2-.1-2.3-.1-2.3 0-3.7 1.4-3.7 3.9v2.2H8.5v3H11V21"/>',
 			'instagram' => '<rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1" fill="currentColor"/>',
 			'youtube'   => '<rect x="2.5" y="5.5" width="19" height="13" rx="3.5"/><path d="M10 9.2v5.6l4.8-2.8z" fill="currentColor"/>',
@@ -65,4 +81,35 @@ function bagus_icon( $name, $class = '' ) {
 		esc_attr( $class ),
 		$paths[ $name ] // phpcs:ignore -- static, trusted markup.
 	);
+}
+
+/**
+ * Pick an amenity icon from a feature label ("Free Wi-Fi" → wifi, "Pool Size …" → pool).
+ *
+ * @param string $label Feature text.
+ * @return string Icon key.
+ */
+function bagus_feature_icon( $label ) {
+	$map = apply_filters(
+		'bagus_feature_icons',
+		array(
+			'wi-fi|wifi|internet'          => 'wifi',
+			'mosquito'                     => 'net',
+			'pool'                         => 'pool',
+			'living'                       => 'sofa',
+			'size|m2|m²|sqm'               => 'ruler',
+			'bed'                          => 'bed',
+			'view'                         => 'view',
+			'terrace|terace|balcony|sofa'  => 'terrace',
+			'smok'                         => 'nosmoke',
+			'jacuzzi|bathtub|bath'         => 'bath',
+			'shower'                       => 'shower',
+		)
+	);
+	foreach ( $map as $pattern => $icon ) {
+		if ( preg_match( '/' . $pattern . '/i', $label ) ) {
+			return $icon;
+		}
+	}
+	return 'check';
 }

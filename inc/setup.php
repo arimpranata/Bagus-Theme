@@ -81,6 +81,9 @@ add_action(
 			return;
 		}
 		register_block_style( 'core/gallery', array( 'name' => 'swipe', 'label' => __( 'Swipe carousel', 'bagus' ) ) );
+		register_block_style( 'core/gallery', array( 'name' => 'hero', 'label' => __( 'Page hero slideshow', 'bagus' ) ) );
+		register_block_style( 'core/group', array( 'name' => 'facilities', 'label' => __( 'Facilities grid', 'bagus' ) ) );
+		register_block_style( 'core/heading', array( 'name' => 'divider', 'label' => __( 'Centered with divider', 'bagus' ) ) );
 		register_block_style( 'core/columns', array( 'name' => 'swipe', 'label' => __( 'Swipe on mobile', 'bagus' ) ) );
 		register_block_style( 'core/group', array( 'name' => 'card', 'label' => __( 'Card', 'bagus' ) ) );
 		register_block_style( 'core/heading', array( 'name' => 'kicker', 'label' => __( 'Kicker', 'bagus' ) ) );
@@ -111,20 +114,6 @@ add_action(
 			$locations['primary'] = $best;
 			set_theme_mod( 'nav_menu_locations', $locations );
 		}
-	}
-);
-
-/** Body classes. */
-add_filter(
-	'body_class',
-	function ( $classes ) {
-		if ( is_front_page() && 'sections' === get_theme_mod( 'bagus_home_mode', 'sections' ) ) {
-			$classes[] = 'has-hero';
-		}
-		if ( is_singular() && has_post_thumbnail() && ! is_front_page() ) {
-			$classes[] = 'has-hero';
-		}
-		return $classes;
 	}
 );
 

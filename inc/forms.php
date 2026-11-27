@@ -40,11 +40,27 @@ function bagus_lead_form( $type = 'newsletter', $id = 'lead' ) {
 		<input type="hidden" name="back" value="<?php echo esc_url( home_url( add_query_arg( array() ) ) ); ?>">
 		<?php wp_nonce_field( 'bagus_lead', '_bagus_nonce' ); ?>
 		<div class="hp" aria-hidden="true"><label>Website <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
-		<label class="sr-only" for="<?php echo esc_attr( $id ); ?>-email"><?php esc_html_e( 'Email', 'bagus' ); ?></label>
-		<div class="lead-form__row">
-			<input id="<?php echo esc_attr( $id ); ?>-email" type="email" name="email" required autocomplete="email" inputmode="email" placeholder="<?php esc_attr_e( 'Email', 'bagus' ); ?>">
-			<button type="submit" class="btn btn--accent"><span><?php esc_html_e( 'Submit', 'bagus' ); ?></span><?php echo bagus_icon( 'arrow-right' ); // phpcs:ignore ?></button>
-		</div>
+		<?php if ( 'contact' === $type ) : ?>
+			<div class="field-grid">
+				<p class="field"><label for="<?php echo esc_attr( $id ); ?>-name"><?php esc_html_e( 'Name', 'bagus' ); ?></label><input id="<?php echo esc_attr( $id ); ?>-name" type="text" name="name" required autocomplete="name"></p>
+				<p class="field"><label for="<?php echo esc_attr( $id ); ?>-email"><?php esc_html_e( 'Email', 'bagus' ); ?></label><input id="<?php echo esc_attr( $id ); ?>-email" type="email" name="email" required autocomplete="email" inputmode="email"></p>
+				<p class="field field--full"><label for="<?php echo esc_attr( $id ); ?>-subject"><?php esc_html_e( 'Subject', 'bagus' ); ?></label>
+					<select id="<?php echo esc_attr( $id ); ?>-subject" name="subject">
+						<?php foreach ( apply_filters( 'bagus_contact_subjects', array( __( 'General Information', 'bagus' ), __( 'Reservation', 'bagus' ), __( 'Wedding & Event', 'bagus' ), __( 'Group Retreat', 'bagus' ) ) ) as $subject ) : ?>
+							<option><?php echo esc_html( $subject ); ?></option>
+						<?php endforeach; ?>
+					</select>
+				</p>
+				<p class="field field--full"><label for="<?php echo esc_attr( $id ); ?>-message"><?php esc_html_e( 'Message', 'bagus' ); ?></label><textarea id="<?php echo esc_attr( $id ); ?>-message" name="message" rows="6" required></textarea></p>
+			</div>
+			<button type="submit" class="btn btn--primary"><span><?php esc_html_e( 'Send Message', 'bagus' ); ?></span><?php echo bagus_icon( 'arrow-right' ); // phpcs:ignore ?></button>
+		<?php else : ?>
+			<label class="sr-only" for="<?php echo esc_attr( $id ); ?>-email"><?php esc_html_e( 'Email', 'bagus' ); ?></label>
+			<div class="lead-form__row">
+				<input id="<?php echo esc_attr( $id ); ?>-email" type="email" name="email" required autocomplete="email" inputmode="email" placeholder="<?php esc_attr_e( 'Email', 'bagus' ); ?>">
+				<button type="submit" class="btn btn--primary"><span><?php echo 'newsletter' === $type ? esc_html__( 'Join', 'bagus' ) : esc_html__( 'Submit', 'bagus' ); ?></span></button>
+			</div>
+		<?php endif; ?>
 		<p class="lead-form__msg" role="status" aria-live="polite"><?php
 		if ( 'ok' === $status ) {
 			esc_html_e( 'Thank you! Your e-mail has been received.', 'bagus' );
@@ -78,7 +94,10 @@ function bagus_handle_lead() {
 		return array( true, '' );
 	}
 	$email = isset( $_POST['email'] ) ? sanitize_email( wp_unslash( $_POST['email'] ) ) : '';
-	$type  = isset( $_POST['type'] ) && 'download' === $_POST['type'] ? 'download' : 'newsletter';
+	$type  = isset( $_POST['type'] ) && in_array( $_POST['type'], array( 'download', 'contact' ), true ) ? sanitize_key( $_POST['type'] ) : 'newsletter';
+	$name  = isset( $_POST['name'] ) ? sanitize_text_field( wp_unslash( $_POST['name'] ) ) : '';
+	$subj  = isset( $_POST['subject'] ) ? sanitize_text_field( wp_unslash( $_POST['subject'] ) ) : '';
+	$msg   = isset( $_POST['message'] ) ? sanitize_textarea_field( wp_unslash( $_POST['message'] ) ) : '';
 	if ( ! is_email( $email ) ) {
 		return array( false, __( 'Please enter a valid e-mail address.', 'bagus' ) );
 	}
@@ -93,7 +112,7 @@ function bagus_handle_lead() {
 
 	$leads   = get_option( 'bagus_leads', array() );
 	$leads   = is_array( $leads ) ? $leads : array();
-	$leads[] = array( 'email' => $email, 'type' => $type, 'date' => current_time( 'mysql' ) );
+	$leads[] = array( 'email' => $email, 'type' => $type, 'date' => current_time( 'mysql' ), 'name' => $name, 'subject' => $subj, 'message' => $msg );
 	update_option( 'bagus_leads', array_slice( $leads, -2000 ), false );
 
 	$to = get_theme_mod( 'bagus_leads_email', '' );
@@ -103,8 +122,13 @@ function bagus_handle_lead() {
 		sprintf( __( '[%1$s] New %2$s sign-up', 'bagus' ), get_bloginfo( 'name' ), $type ),
 		/* translators: %s: email */
 		sprintf( __( "E-mail: %s\nForm: %s\nPage: %s", 'bagus' ), $email, $type, isset( $_POST['back'] ) ? esc_url_raw( wp_unslash( $_POST['back'] ) ) : '' )
+			. ( $name ? "\nName: " . $name : '' ) . ( $subj ? "\nSubject: " . $subj : '' ) . ( $msg ? "\n\n" . $msg : '' ),
+		array( 'Reply-To: ' . ( $name ? $name . ' ' : '' ) . '<' . $email . '>' )
 	);
 
+	if ( 'contact' === $type ) {
+		return array( true, __( 'Thank you! Your message has been sent. We will get back to you as soon as possible.', 'bagus' ) );
+	}
 	return array( true, 'download' === $type ? __( 'Thank you! Your downloads are ready below.', 'bagus' ) : __( 'Thank you! Your e-mail has been received.', 'bagus' ) );
 }
 
@@ -112,7 +136,7 @@ function bagus_handle_lead() {
 function bagus_lead_post() {
 	list( $ok ) = bagus_handle_lead();
 	$back       = isset( $_POST['back'] ) ? esc_url_raw( wp_unslash( $_POST['back'] ) ) : home_url( '/' ); // phpcs:ignore WordPress.Security.NonceVerification
-	$anchor     = ( isset( $_POST['type'] ) && 'download' === $_POST['type'] ) ? '#downloads' : '#newsletter'; // phpcs:ignore
+	$anchor     = array( 'download' => '#downloads', 'contact' => '#contact-form-title' )[ sanitize_key( $_POST['type'] ?? '' ) ] ?? '#newsletter'; // phpcs:ignore
 	wp_safe_redirect( add_query_arg( 'bagus_lead', $ok ? 'ok' : 'error', $back ) . $anchor );
 	exit;
 }
@@ -145,9 +169,9 @@ add_action(
 					$csv .= sprintf( "%s,%s,%s\n", $l['email'], $l['type'], $l['date'] );
 				}
 				echo '<p><a class="button" download="leads.csv" href="data:text/csv;charset=utf-8,' . rawurlencode( $csv ) . '">' . esc_html__( 'Export CSV', 'bagus' ) . '</a></p>';
-				echo '<table class="widefat striped"><thead><tr><th>Email</th><th>Form</th><th>Date</th></tr></thead><tbody>';
+				echo '<table class="widefat striped"><thead><tr><th>Email</th><th>Form</th><th>Date</th><th>Name</th><th>Message</th></tr></thead><tbody>';
 				foreach ( $leads as $l ) {
-					printf( '<tr><td>%s</td><td>%s</td><td>%s</td></tr>', esc_html( $l['email'] ), esc_html( $l['type'] ), esc_html( $l['date'] ) );
+					printf( '<tr><td>%s</td><td>%s</td><td>%s</td><td>%s</td><td>%s</td></tr>', esc_html( $l['email'] ), esc_html( $l['type'] ), esc_html( $l['date'] ), esc_html( $l['name'] ?? '' ), esc_html( trim( ( $l['subject'] ?? '' ) . ' ' . ( $l['message'] ?? '' ) ) ) );
 				}
 				echo '</tbody></table></div>';
 			}

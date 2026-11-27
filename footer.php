@@ -110,11 +110,13 @@ $reserve   = $contact['reserve_url'] ?? '';
 		<div class="wrap footer-widgets"><?php dynamic_sidebar( 'footer-1' ); ?></div>
 	<?php endif; ?>
 
+	<div class="footer-bottom-band">
 	<div class="footer-bottom wrap">
 		<?php if ( has_nav_menu( 'footer' ) ) : ?>
 			<nav aria-label="<?php esc_attr_e( 'Footer', 'bagus' ); ?>"><?php bagus_render_menu( 'footer', 'footer' ); ?></nav>
 		<?php endif; ?>
 		<p>&copy; <?php echo esc_html( wp_date( 'Y' ) ); ?> <?php echo esc_html( $brand['name'] ?? get_bloginfo( 'name' ) ); ?>. <?php esc_html_e( 'All rights reserved.', 'bagus' ); ?></p>
+	</div>
 	</div>
 </footer>
 

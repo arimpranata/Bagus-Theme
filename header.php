@@ -23,17 +23,14 @@ $reserve = $contact['reserve_url'] ?? '';
 	<div class="site-header__inner wrap">
 		<?php bagus_logo( 'header' ); ?>
 
-		<nav class="primary-nav" aria-label="<?php esc_attr_e( 'Primary', 'bagus' ); ?>">
-			<?php bagus_render_menu( 'desktop' ); ?>
-		</nav>
-
 		<div class="site-header__actions">
-			<?php if ( $reserve ) : ?>
-				<a class="btn btn--accent btn--sm site-header__reserve"<?php echo bagus_link_attrs( $reserve ); // phpcs:ignore ?>><span><?php esc_html_e( 'Reserve Now', 'bagus' ); ?></span></a>
-			<?php endif; ?>
-			<button type="button" class="burger" id="drawer-open" aria-label="<?php esc_attr_e( 'Website Menu', 'bagus' ); ?>" aria-expanded="false" aria-controls="drawer">
+			<button type="button" class="burger" id="drawer-open" aria-expanded="false" aria-controls="drawer">
+				<span class="burger__label"><?php esc_html_e( 'Website Menu', 'bagus' ); ?></span>
 				<span class="burger__lines" aria-hidden="true"><i></i><i></i><i></i></span>
 			</button>
+			<?php if ( $reserve ) : ?>
+				<a class="btn btn--primary btn--sm site-header__reserve"<?php echo bagus_link_attrs( $reserve ); // phpcs:ignore ?>><span><?php esc_html_e( 'Reserve Now', 'bagus' ); ?></span></a>
+			<?php endif; ?>
 		</div>
 	</div>
 </header>

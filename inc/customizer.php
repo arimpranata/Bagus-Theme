@@ -18,17 +18,18 @@ add_action(
 		/* ---------- Colours ---------- */
 		$wp->add_section( 'bagus_colors', array( 'title' => __( 'Colours', 'bagus' ), 'panel' => 'bagus' ) );
 		$colors = array(
-			'primary' => array( __( 'Primary (brand)', 'bagus' ), '#4f5a28' ),
-			'accent'  => array( __( 'Accent (highlights, buttons)', 'bagus' ), '#c99a5b' ),
-			'ink'     => array( __( 'Text', 'bagus' ), '#1f1d1a' ),
-			'surface' => array( __( 'Background', 'bagus' ), '#f6f2ea' ),
-			'dark'    => array( __( 'Dark sections & footer', 'bagus' ), '#1b1f14' ),
+			'primary'   => array( __( 'Primary (buttons, icon tiles, headings)', 'bagus' ), '#5e6c37' ),
+			'secondary' => array( __( 'Secondary (header, kickers)', 'bagus' ), '#7a5a3a' ),
+			'accent'    => array( __( 'Accent (dividers, highlights)', 'bagus' ), '#c4a168' ),
+			'ink'       => array( __( 'Text', 'bagus' ), '#2b2824' ),
+			'surface'   => array( __( 'Background', 'bagus' ), '#f8f5ef' ),
+			'dark'      => array( __( 'Dark sections & footer', 'bagus' ), '#2a2b28' ),
 		);
 		foreach ( $colors as $key => $c ) {
 			$wp->add_setting( 'bagus_color_' . $key, array( 'default' => $c[1], 'sanitize_callback' => 'sanitize_hex_color' ) );
 			$wp->add_control( new WP_Customize_Color_Control( $wp, 'bagus_color_' . $key, array( 'label' => $c[0], 'section' => 'bagus_colors' ) ) );
 		}
-		$wp->add_setting( 'bagus_radius', array( 'default' => 18, 'sanitize_callback' => 'absint' ) );
+		$wp->add_setting( 'bagus_radius', array( 'default' => 6, 'sanitize_callback' => 'absint' ) );
 		$wp->add_control( 'bagus_radius', array( 'label' => __( 'Corner radius (px)', 'bagus' ), 'section' => 'bagus_colors', 'type' => 'range', 'input_attrs' => array( 'min' => 0, 'max' => 32 ) ) );
 
 		/* ---------- Typography ---------- */
@@ -37,7 +38,7 @@ add_action(
 		foreach ( bagus_fonts() as $key => $f ) {
 			$choices[ $key ] = ucwords( str_replace( '-', ' ', $key ) );
 		}
-		$wp->add_setting( 'bagus_font_heading', array( 'default' => 'cormorant', 'sanitize_callback' => 'sanitize_key' ) );
+		$wp->add_setting( 'bagus_font_heading', array( 'default' => 'cinzel', 'sanitize_callback' => 'sanitize_key' ) );
 		$wp->add_control( 'bagus_font_heading', array( 'label' => __( 'Heading font', 'bagus' ), 'section' => 'bagus_type', 'type' => 'select', 'choices' => $choices ) );
 		$wp->add_setting( 'bagus_font_body', array( 'default' => 'jost', 'sanitize_callback' => 'sanitize_key' ) );
 		$wp->add_control( 'bagus_font_body', array( 'label' => __( 'Body font', 'bagus' ), 'section' => 'bagus_type', 'type' => 'select', 'choices' => $choices ) );

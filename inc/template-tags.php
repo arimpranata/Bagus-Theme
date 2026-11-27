@@ -318,3 +318,58 @@ function bagus_breadcrumb_items() {
 	}
 	return $items;
 }
+
+/**
+ * Split a post's blocks: a leading Gallery block with the "Page hero slideshow"
+ * style becomes the page hero; everything else is rendered as content.
+ *
+ * @param int|WP_Post|null $post Post.
+ * @return array{images:array<int,array{0:string,1:string}>,content:string}
+ */
+function bagus_split_hero( $post = null ) {
+	$post   = get_post( $post );
+	$blocks = parse_blocks( (string) $post->post_content );
+	$images = array();
+	foreach ( $blocks as $i => $block ) {
+		if ( empty( $block['blockName'] ) ) {
+			if ( '' === trim( (string) $block['innerHTML'] ) ) {
+				continue;
+			}
+			break;
+		}
+		if ( 'core/gallery' === $block['blockName'] && false !== strpos( (string) ( $block['attrs']['className'] ?? '' ), 'is-style-hero' ) ) {
+			$html = render_block( $block );
+			if ( preg_match_all( '/<img[^>]+>/i', $html, $tags ) ) {
+				foreach ( $tags[0] as $tag ) {
+					preg_match( '/src="([^"]+)"/', $tag, $src );
+					preg_match( '/alt="([^"]*)"/', $tag, $alt );
+					if ( ! empty( $src[1] ) ) {
+						$images[] = array( html_entity_decode( $src[1] ), isset( $alt[1] ) ? html_entity_decode( $alt[1] ) : '' );
+					}
+				}
+			}
+			unset( $blocks[ $i ] );
+		}
+		break;
+	}
+	return array( 'images' => $images, 'content' => serialize_blocks( $blocks ) );
+}
+
+/**
+ * [bagus_section name="villas"] — reuse any homepage section on inner pages.
+ */
+add_shortcode(
+	'bagus_section',
+	function ( $atts ) {
+		$atts = shortcode_atts( array( 'name' => '' ), $atts, 'bagus_section' );
+		$name = sanitize_key( $atts['name'] );
+		if ( ! $name || ! locate_template( 'template-parts/sections/' . $name . '.php' ) || ! bagus_data( $name ) ) {
+			return '';
+		}
+		ob_start();
+		echo '<div class="embedded-section">';
+		get_template_part( 'template-parts/sections/' . $name, null, array( 'data' => bagus_data( $name ) ) );
+		echo '</div>';
+		return ob_get_clean();
+	}
+);
