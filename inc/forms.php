@@ -178,3 +178,27 @@ add_action(
 		);
 	}
 );
+
+/** [bagus_contact_form subject="Wedding"] — native contact form anywhere in content. */
+add_shortcode(
+	'bagus_contact_form',
+	function ( $atts ) {
+		static $n = 0;
+		$n++;
+		$atts = shortcode_atts( array( 'subject' => '' ), $atts, 'bagus_contact_form' );
+		if ( $atts['subject'] ) {
+			$subject = sanitize_text_field( $atts['subject'] );
+			add_filter( 'bagus_contact_subjects', $f = function ( $list ) use ( $subject ) {
+				return array_values( array_unique( array_merge( array( $subject ), $list ) ) );
+			} );
+		}
+		ob_start();
+		echo '<div class="contact-form-card contact-form-card--inline">';
+		bagus_lead_form( 'contact', 'cf' . $n );
+		echo '</div>';
+		if ( isset( $f ) ) {
+			remove_filter( 'bagus_contact_subjects', $f );
+		}
+		return ob_get_clean();
+	}
+);
