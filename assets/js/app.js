@@ -17,6 +17,7 @@ import {
 	initWelcome,
 	initContentGalleries,
 	initHeroVideo,
+	initExpandPanels,
 } from './lib/ui.js';
 
 const run = (fn) => {
@@ -44,6 +45,7 @@ const run = (fn) => {
 	initMagnetic,
 	initWelcome,
 	initHeroVideo,
+	initExpandPanels,
 ].forEach(run);
 
 window.bagusReady = true;

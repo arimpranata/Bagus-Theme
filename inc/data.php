@@ -120,6 +120,6 @@ function bagus_section_enabled( $section ) {
 function bagus_home_sections() {
 	return apply_filters(
 		'bagus_home_sections',
-		array( 'hero', 'quicklinks', 'booking', 'resort', 'villas', 'retreat', 'packages', 'farm', 'wedding', 'reviews' )
+		array( 'hero', 'quicklinks', 'booking', 'resort', 'villas', 'packages', 'retreat', 'farm', 'wedding', 'reviews' )
 	);
 }

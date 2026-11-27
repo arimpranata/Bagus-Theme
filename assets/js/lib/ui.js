@@ -312,3 +312,23 @@ export function initHeroVideo() {
 	const go = () => ('requestIdleCallback' in window ? requestIdleCallback(start, { timeout: 2500 }) : setTimeout(start, 1200));
 	document.readyState === 'complete' ? go() : addEventListener('load', go, { once: true });
 }
+
+/* ---------- Expanding panels (Experiences) ---------- */
+export function initExpandPanels() {
+	document.querySelectorAll('.xp-group:not([data-xp])').forEach((group) => {
+		group.dataset.xp = '1';
+		const items = [...group.querySelectorAll('[data-expand-item]')];
+		const activate = (item) => items.forEach((i) => i.classList.toggle('is-active', i === item));
+		items.forEach((item) => {
+			item.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') activate(item); });
+			item.addEventListener('focusin', () => activate(item));
+			item.addEventListener('click', (e) => {
+				// On wide screens the first tap on a closed panel opens it instead of following the link.
+				if (!item.classList.contains('is-active') && matchMedia('(min-width: 1024px)').matches) {
+					e.preventDefault();
+					activate(item);
+				}
+			});
+		});
+	});
+}

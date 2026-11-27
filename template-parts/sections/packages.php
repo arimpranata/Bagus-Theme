@@ -1,7 +1,9 @@
 <?php
 /**
- * Experiences packages: alternating photo/text rows on desktop (the original
- * layout, refreshed), swipeable cards on phones.
+ * Experiences packages — expanding photo panels.
+ * Desktop: six tall panels side by side; the one under the pointer (or with
+ * keyboard focus) widens to reveal its story. Phones/tablets: a swipe rail of
+ * tall photo cards with the story laid over the image.
  *
  * @package Bagus
  */
@@ -15,15 +17,18 @@ $d = $args['data'];
 		<?php
 		$slides = array();
 		foreach ( $d['items'] as $i => $p ) {
-			$slides[] = '<article class="pkg" aria-labelledby="pkg-' . (int) $i . '">'
-				. '<div class="pkg__media">' . bagus_img( $p['image'], '', array( 'sizes' => '(min-width: 1024px) 30vw, 84vw', 'class' => 'pkg__img' ), 'bagus-wide' ) . '</div>'
-				. '<div class="pkg__body">'
-				. '<h3 class="pkg__name" id="pkg-' . (int) $i . '"><a class="stretched" href="' . esc_url( $p['url'] ) . '">' . esc_html( mb_convert_case( mb_strtolower( $p['name'] ), MB_CASE_TITLE ) ) . '</a></h3>'
-				. '<p class="pkg__text">' . esc_html( $p['text'] ) . '</p>'
-				. '<span class="pkg__more" aria-hidden="true"><span>' . esc_html__( 'Learn More', 'bagus' ) . '</span><span class="pkg__arrow">' . bagus_icon( 'arrow-right' ) . '</span></span>'
+			$name     = mb_convert_case( mb_strtolower( $p['name'] ), MB_CASE_TITLE );
+			$slides[] = '<article class="xp' . ( 0 === $i ? ' is-active' : '' ) . '" aria-labelledby="xp-' . (int) $i . '" data-expand-item>'
+				. bagus_img( $p['image'], '', array( 'sizes' => '(min-width: 1024px) 50vw, 80vw', 'class' => 'xp__img' ), 'full' )
+				. '<span class="xp__shade" aria-hidden="true"></span>'
+				. '<span class="xp__tab" aria-hidden="true">' . esc_html( $name ) . '</span>'
+				. '<div class="xp__body">'
+				. '<h3 class="xp__name" id="xp-' . (int) $i . '">' . esc_html( $name ) . '</h3>'
+				. '<p class="xp__text">' . esc_html( $p['text'] ) . '</p>'
+				. '<a class="xp__link" href="' . esc_url( $p['url'] ) . '" aria-label="' . esc_attr( __( 'Learn More', 'bagus' ) . ': ' . $name ) . '"><span>' . esc_html__( 'Learn More', 'bagus' ) . '</span><span class="xp__arrow">' . bagus_icon( 'arrow-right' ) . '</span></a>'
 				. '</div></article>';
 		}
-		bagus_carousel( $d['title'], $slides, array( 'variant' => 'packages' ) );
+		bagus_carousel( $d['title'], $slides, array( 'variant' => 'xp', 'class' => 'xp-group' ) );
 		?>
 	</div>
 </section>

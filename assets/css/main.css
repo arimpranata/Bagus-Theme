@@ -959,3 +959,44 @@ body:has(.site-header[data-hidden]) .chip-rail { top: 0; }
 .wp-block-gallery.is-style-grid img { width: 100%; height: 100%; aspect-ratio: 1; object-fit: cover; }
 .wp-block-gallery.is-style-grid { grid-auto-flow: dense; }
 .contact-form-card--inline { max-width: var(--max-text); margin: 1.2em auto 2.4em; }
+
+/* ---------- Experiences: expanding photo panels ---------- */
+.carousel--xp { --per: 1.2; margin-inline: calc(var(--gutter) * -1); }
+.carousel--xp > .carousel__track { padding: 4px var(--gutter) 10px; scroll-padding-inline: var(--gutter); }
+@media (min-width: 640px) { .carousel--xp { --per: 2.2; } }
+.xp { position: relative; isolation: isolate; display: flex; flex-direction: column; justify-content: flex-end; height: 100%; min-height: 480px; border-radius: var(--r-lg); overflow: hidden; color: #fff; background: var(--c-dark); }
+.xp__img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; transition: transform 1.4s var(--ease), filter .8s var(--ease); }
+.xp__shade { position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgb(20 18 12 / .05) 25%, rgb(20 18 12 / .55) 55%, rgb(20 18 12 / .9) 100%); }
+.xp__tab { display: none; }
+.xp__body { padding: 24px 22px 22px; }
+.xp__name { font-size: 1.35rem; line-height: 1.2; letter-spacing: .03em; margin: 0 0 10px; }
+.xp__name::after { content: ""; display: block; width: 40px; height: 1px; background: var(--c-accent); margin-top: 12px; }
+.xp__text { font-size: .9rem; line-height: 1.6; color: rgb(255 255 255 / .86); display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; margin-bottom: 16px; }
+.xp__link { display: inline-flex; align-items: center; gap: 12px; font-family: var(--f-head); font-size: .78rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; text-decoration: none; color: #fff; }
+.xp__link::after { content: ""; position: absolute; inset: 0; z-index: 1; }
+.xp__arrow { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; background: rgb(255 255 255 / .14); border: 1px solid rgb(255 255 255 / .35); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); transition: background-color .35s, color .35s, transform .45s var(--ease); }
+.xp__arrow .icon { width: 16px; height: 16px; }
+@media (hover: hover) { .xp:hover .xp__img { transform: scale(1.05); } .xp:hover .xp__arrow { background: var(--c-accent); color: var(--c-dark); border-color: var(--c-accent); transform: translateX(4px); } }
+.xp:focus-within { outline: 2px solid var(--c-accent); outline-offset: 3px; }
+.carousel--xp > .carousel__markers { margin-top: 8px; }
+
+@media (min-width: 1024px) {
+	.carousel--xp { margin-inline: 0; }
+	.carousel--xp > .carousel__track { display: flex; gap: 12px; overflow: visible; padding: 0; height: clamp(520px, 62vh, 640px); }
+	.carousel--xp > .carousel__track > .carousel__slide { flex: 1 1 0; min-width: 0; transition: flex-grow .8s var(--ease); }
+	.carousel--xp > .carousel__track > .carousel__slide:has(.xp.is-active) { flex-grow: 4.2; }
+	.carousel--xp > .carousel__controls, .carousel--xp > .carousel__markers { display: none; }
+	.xp { min-height: 0; cursor: pointer; }
+	.xp:not(.is-active) .xp__img { filter: saturate(.75) brightness(.8); }
+	.xp__tab { display: block; position: absolute; left: 50%; bottom: 28px; translate: -50% 0; writing-mode: vertical-rl; transform: rotate(180deg); font-family: var(--f-head); font-size: 1rem; letter-spacing: .14em; text-transform: uppercase; white-space: nowrap; transition: opacity .4s var(--ease); }
+	.xp__tab::after { content: ""; display: inline-block; width: 1px; height: 40px; margin-top: 14px; background: var(--c-accent); vertical-align: middle; }
+	.xp__body { width: min(520px, 100%); padding: 34px 34px 32px; opacity: 0; transform: translateY(18px); transition: opacity .5s var(--ease), transform .6s var(--ease); pointer-events: none; }
+	.xp.is-active .xp__tab { opacity: 0; }
+	.xp.is-active .xp__body { opacity: 1; transform: none; transition-delay: .25s; pointer-events: auto; }
+	.xp.is-active .xp__name { font-size: 1.8rem; }
+	.xp.is-active .xp__text { -webkit-line-clamp: 4; }
+	.xp:not(.is-active) .xp__link::after { content: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+	.carousel--xp > .carousel__track > .carousel__slide, .xp__body, .xp__img { transition: none; }
+}
