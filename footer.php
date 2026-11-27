@@ -39,13 +39,6 @@ $reserve   = $contact['reserve_url'] ?? '';
 	<?php endif; ?>
 
 	<div class="footer-main wrap">
-		<div class="footer-brand" data-reveal>
-			<?php bagus_logo( 'footer' ); ?>
-			<?php if ( ! empty( $brand['tagline'] ) ) : ?>
-				<p class="footer-brand__tag"><?php echo esc_html( $brand['tagline'] ); ?></p>
-			<?php endif; ?>
-		</div>
-
 		<?php if ( ! empty( $contact['address'] ) ) : ?>
 			<section class="footer-col" data-reveal>
 				<h2 class="footer-col__title"><?php esc_html_e( 'Address', 'bagus' ); ?></h2>
@@ -116,6 +109,10 @@ $reserve   = $contact['reserve_url'] ?? '';
 			<nav aria-label="<?php esc_attr_e( 'Footer', 'bagus' ); ?>"><?php bagus_render_menu( 'footer', 'footer' ); ?></nav>
 		<?php endif; ?>
 		<p>&copy; <?php echo esc_html( wp_date( 'Y' ) ); ?> <?php echo esc_html( $brand['name'] ?? get_bloginfo( 'name' ) ); ?>. <?php esc_html_e( 'All rights reserved.', 'bagus' ); ?></p>
+		<?php $credit = get_theme_mod( 'bagus_footer_credit', '' ) ? get_theme_mod( 'bagus_footer_credit' ) : ( bagus_data( 'brand' )['credit'] ?? '' ); ?>
+		<?php if ( $credit ) : ?>
+			<p class="footer-bottom__credit"><?php echo esc_html( $credit ); ?></p>
+		<?php endif; ?>
 	</div>
 	</div>
 </footer>

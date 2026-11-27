@@ -118,6 +118,9 @@ add_action(
 			$wp->add_control( $id, array( 'label' => $f[0], 'section' => 'bagus_contact', 'type' => 'esc_url_raw' === $f[1] ? 'url' : 'text' ) );
 		}
 
+		$wp->add_setting( 'bagus_footer_credit', array( 'default' => '', 'sanitize_callback' => 'sanitize_text_field' ) );
+		$wp->add_control( 'bagus_footer_credit', array( 'label' => __( 'Footer credit (bottom right)', 'bagus' ), 'section' => 'bagus_contact', 'type' => 'text', 'description' => __( 'Leave empty to use the preset.', 'bagus' ) ) );
+
 		/* ---------- Downloads (Factsheet / E-Brochure / Press Release) ---------- */
 		$wp->add_section( 'bagus_downloads', array( 'title' => __( 'Downloads & leads', 'bagus' ), 'panel' => 'bagus', 'description' => __( 'Files revealed after a visitor leaves their e-mail. Leads are e-mailed to the address below and listed under Tools → Bagus leads.', 'bagus' ) ) );
 		foreach ( array(

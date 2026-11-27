@@ -25,6 +25,7 @@ return array(
 		'tagline' => 'Health and Wellbeing Retreat',
 		'logo'    => $u . '2024/06/logobjnew.png',
 		'logo_alt'=> 'Icon Bagus Jati',
+		'credit'  => 'Website developed and maintained by Lightandpulse',
 	),
 
 	'contact' => array(
