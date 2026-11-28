@@ -65,7 +65,21 @@ assets/css/main.css    seluruh styling (token warna dari Customizer)
 assets/js/app.js       entry → lib/motion, carousel, overlays, lightbox, ui
 ```
 
-## Catatan migrasi
+## Migrasi halaman Elementor (Alat → Bagus: Convert pages)
 
-- Halaman dalam yang dulu dibuat dengan Elementor akan menampilkan HTML cadangan yang disimpan Elementor di `post_content`. Tema membersihkan atribut builder dan memberi tipografi `.prose`. Untuk tampilan terbaik, susun ulang halaman penting dengan block editor memakai template **Full width** atau **Canvas**.
-- Form Elementor Pro (mailing list dan download factsheet) diganti form native tema. Isi URL file di Customizer → *Downloads & leads*.
+Tema menyertakan konverter yang membaca data Elementor (`_elementor_data`) langsung dari database, jadi tetap jalan walau Elementor sudah dinonaktifkan.
+
+1. Aktifkan tema Bagus, lalu buka **Alat → Bagus: Convert pages**.
+2. Centang halaman yang mau dikonversi, klik **Convert selected pages**. Bisa juga lewat WP-CLI: `wp bagus convert --all` (atau `wp bagus convert 123 --dry-run` untuk melihat hasilnya tanpa menyimpan).
+3. Setiap halaman disusun ulang dengan block editor sesuai layout tema:
+   - slideshow atau foto pertama → hero foto halaman (Gallery bergaya "Page hero slideshow"),
+   - foto + judul + teks → baris foto dan teks berselang-seling,
+   - kumpulan foto → galeri swipe (12 foto ke atas → "Photo grid"),
+   - "… includes:" + daftar + tombol → kartu paket yang bisa di-swipe di HP,
+   - judul kecil + daftar berulang → grid "Room Facilities",
+   - 3 judul section atau lebih → tab di atas halaman untuk melompat ke tiap section.
+4. Konten lama tersimpan sebagai **revision**, dan data Elementor tidak dihapus. Halaman bisa dikembalikan kapan saja lewat Revisions.
+
+Catatan:
+- Form Elementor Pro (mailing list, download factsheet, form kontak/wedding) diganti form bawaan tema. Gunakan template halaman **Contact** atau shortcode `[bagus_contact_form subject="Wedding"]`. URL file download diisi di Customizer → *Downloads & leads*.
+- Widget HTML kustom dan tombol popup Elementor tidak ikut dikonversi. Cek halaman yang memakainya setelah konversi.

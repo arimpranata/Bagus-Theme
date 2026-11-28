@@ -25,3 +25,4 @@ require BAGUS_DIR . '/inc/menus.php';
 require BAGUS_DIR . '/inc/seo.php';
 require BAGUS_DIR . '/inc/forms.php';
 require BAGUS_DIR . '/inc/legacy.php';
+require BAGUS_DIR . '/inc/importer.php';
